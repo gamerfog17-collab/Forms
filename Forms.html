@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>HTML-форми з обробкою JS</title>
+<style>
+body {font-family: Arial; padding: 20px; max-width: 800px; margin: auto;}
+h1, h2 {color: #333;}
+form {border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;}
+label {display: block; margin: 5px 0;}
+input, textarea, select {width: 100%; padding: 5px; margin-bottom: 10px;}
+button {padding: 5px 10px;}
+.result {margin-top: 10px; color: green; font-weight: bold;}
+</style>
+<script>
+function showAlert() {
+  var name = document.getElementById('name').value;
+  alert('Привіт, ' + name + '!');
+}
+function simpleSubmit(e) {
+  e.preventDefault();
+  var email = document.getElementById('email').value;
+  document.getElementById('resultEmail').textContent = 'Ви ввели email: ' + email;
+}
+function showCheckbox() {
+  var checkboxes = document.getElementsByName('language');
+  var selected = [];
+  for(var i=0; i<checkboxes.length; i++) {
+    if(checkboxes[i].checked) selected.push(checkboxes[i].value);
+  }
+  document.getElementById('resultCheckbox').textContent = 'Обрано: ' + selected.join(', ');
+}
+function sumNumbers() {
+  var num1 = parseFloat(document.getElementById('num1').value) || 0;
+  var num2 = parseFloat(document.getElementById('num2').value) || 0;
+  document.getElementById('sumResult').textContent = 'Сума: ' + (num1 + num2);
+}
+</script>
+</head>
+<body>
+<h1>HTML-форми з обробкою JS</h1>
+
+<h2>Форма з текстом та email</h2>
+<form onsubmit="simpleSubmit(event)">
+  <label for="name">Ім'я:</label>
+  <input type="text" id="name" name="name">
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email">
+  <button type="submit">Надіслати</button>
+  <div class="result" id="resultEmail"></div>
+</form>
+
+<h2>Форма з паролем, списком та чекбоксами</h2>
+<form>
+  <label for="password">Пароль:</label>
+  <input type="password" id="password" name="password">
+
+  <label>Мови програмування (checkbox):</label>
+  <label><input type="checkbox" name="language" value="Python"> Python</label>
+  <label><input type="checkbox" name="language" value="JavaScript"> JavaScript</label>
+  <label><input type="checkbox" name="language" value="C"> C</label>
+  <button type="button" onclick="showCheckbox()">Показати обране</button>
+  <div class="result" id="resultCheckbox"></div>
+
+  <label for="language-select">Виберіть одну мову:</label>
+  <select id="language-select" name="language-select">
+    <option value="Python">Python</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="C">C</option>
+  </select>
+</form>
+
+<h2>Радіо кнопки (один вибір)</h2>
+<form>
+  <label>Стать:</label>
+  <label><input type="radio" name="gender" value="Чоловіча"> Чоловіча</label>
+  <label><input type="radio" name="gender" value="Жіноча"> Жіноча</label>
+  <label><input type="radio" name="gender" value="Інша"> Інша</label>
+</form>
+
+<h2>Багаторядкове поле (textarea)</h2>
+<form>
+  <label for="message">Повідомлення:</label>
+  <textarea id="message" name="message" rows="4"></textarea>
+  <button type="submit">Відправити</button>
+</form>
+
+<h2>Поле для завантаження файлу</h2>
+<form>
+  <label for="file">Завантажити файл:</label>
+  <input type="file" id="file" name="file">
+  <button type="submit">Надіслати</button>
+</form>
+
+<h2>Форма для обчислення суми чисел</h2>
+<form onsubmit="event.preventDefault(); sumNumbers();">
+  <label for="num1">Число 1:</label>
+  <input type="number" id="num1" name="num1">
+  <label for="num2">Число 2:</label>
+  <input type="number" id="num2" name="num2">
+  <button type="submit">Обчислити суму</button>
+  <div class="result" id="sumResult"></div>
+</form>
+
+<h2>Кнопка для виконання JavaScript функції</h2>
+<button onclick="alert('Це кнопка JS')">Натисни мене</button>
+
+</body>
+</html>
